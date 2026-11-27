@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d14">
+  <meta name="description" content="RU TECH - Central inteligente de gestão comercial e oportunidades.">
+  <title>RU TECH | Central Comercial</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">RU</div>
+      <div>
+        <strong>RU TECH</strong>
+        <small>SALES INTELLIGENCE</small>
+      </div>
+    </div>
+
+    <div class="nav-label">PRINCIPAL</div>
+
+    <nav>
+      <a class="nav-item active" href="#overview">▦ <span>Visão geral</span></a>
+      <a class="nav-item" href="#leads">◎ <span>Clientes e leads</span></a>
+      <a class="nav-item" href="#pipeline">⇄ <span>Negociações</span></a>
+    </nav>
+
+    <div class="nav-label">SISTEMA</div>
+
+    <nav>
+      <a class="nav-item" href="#automation">✳ <span>Automação</span></a>
+      <a class="nav-item" href="#settings">⚙ <span>Configurações</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-avatar">RU</div>
+      <div>
+        <strong>Administrador</strong>
+        <small>Central comercial</small>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
+      <div class="breadcrumb">RU TECH <span>/</span> Painel</div>
+      <div class="top-status"><i></i> Painel local</div>
+    </header>
+
+    <section class="content" id="overview">
+
+      <div class="welcome">
+        <div>
+          <div class="eyebrow">CENTRAL DE OPERAÇÕES</div>
+          <h1>Visão geral<span>.</span></h1>
+          <p>Gerencie suas oportunidades e acompanhe o crescimento comercial.</p>
+        </div>
+
+        <button class="primary-button" id="newLeadButton">
+          ＋ Novo cliente
+        </button>
+      </div>
+
+      <div class="notice">
+        <span>◆</span>
+        <div>
+          <strong>Bem-vindo à RU TECH</strong>
+          <p>Sua central de inteligência comercial está pronta para organizar oportunidades e acompanhar seus clientes.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Total de leads</span>
+            <b>◎</b>
+          </div>
+          <strong id="totalLeads">0</strong>
+          <small>Clientes cadastrados</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Novos contatos</span>
+            <b>↗</b>
+          </div>
+          <strong id="newLeads">0</strong>
+          <small>Aguardando abordagem</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Interessados</span>
+            <b>✦</b>
+          </div>
+          <strong id="interestedLeads">0</strong>
+          <small>Oportunidades em andamento</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Vendas fechadas</span>
+            <b>✓</b>
+          </div>
+          <strong id="closedLeads">0</strong>
+          <small>Clientes convertidos</small>
+        </article>
+
+      </div>
+
+      <section class="panel" id="leads">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Base de clientes</h2>
+            <p>Organize seus potenciais clientes em um só lugar.</p>
+          </div>
+
+          <button class="secondary-button" id="exportButton">
+            ↓ Exportar CSV
+          </button>
+        </div>
+
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Pesquisar empresa ou contato...">
+
+          <select id="statusFilter">
+            <option value="all">Todos os status</option>
+            <option value="Novo">Novo</option>
+            <option value="Contatado">Contatado</option>
+            <option value="Interessado">Interessado</option>
+            <option value="Negociando">Negociando</option>
+            <option value="Cliente">Cliente</option>
+            <option value="Sem interesse">Sem interesse</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ESTABELECIMENTO</th>
+                <th>SEGMENTO</th>
+                <th>CONTATO</th>
+                <th>STATUS</th>
+                <th>AÇÃO</th>
+              </tr>
+            </thead>
+
+            <tbody id="leadsTable">
+              <tr>
+                <td colspan="5" class="empty">
+                  Nenhum cliente cadastrado ainda.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <section class="panel" id="pipeline">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Pipeline comercial</h2>
+            <p>Acompanhe a evolução dos seus contatos.</p>
+          </div>
+        </div>
+
+        <div class="pipeline">
+          <div>
+            <span class="dot gray"></span>
+            <strong id="pipelineNew">0</strong>
+            <small>Novos</small>
+          </div>
+
+          <div>
+            <span class="dot blue"></span>
+            <strong id="pipelineContact">0</strong>
+            <small>Contatados</small>
+          </div>
+
+          <div>
+            <span class="dot yellow"></span>
+            <strong id="pipelineInterest">0</strong>
+            <small>Interessados</small>
+          </div>
+
+          <div>
+            <span class="dot green"></span>
+            <strong id="pipelineWon">0</strong>
+            <small>Convertidos</small>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="panel" id="automation">
+
+        <div class="panel-heading">
+          <div>
+            <h2>Central de automação</h2>
+            <p>Integrações previstas para as próximas etapas.</p>
+          </div>
+
+          <span class="coming-soon">EM CONFIGURAÇÃO</span>
+        </div>
+
+        <div class="integration-list">
+
+          <div>
+            <b>⌕</b>
+            <span>
+              <strong>Busca de empresas</strong>
+              <small>Pesquisa e qualificação de oportunidades</small>
+            </span>
+            <em>Planejado</em>
+          </div>
+
+          <div>
+            <b>✉</b>
+            <span>
+              <strong>WhatsApp Business Platform</strong>
+              <small>Mensagens autorizadas e atendimento</small>
+            </span>
+            <em>Planejado</em>
+          </div>
+
+          <div>
+            <b>✳</b>
+            <span>
+              <strong>Inteligência comercial</strong>
+              <small>Personalização de abordagens</small>
+            </span>
+            <em>Planejado</em>
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="panel" id="settings">
+        <div class="panel-heading">
+          <div>
+            <h2>Configurações</h2>
+            <p>Área reservada para as configurações da plataforma.</p>
+          </div>
+        </div>
+        <p>As integrações e preferências serão adicionadas nas próximas etapas.</p>
+      </section>
+
+      <footer>
+        RU TECH © 2026 · Central de inteligência comercial
+      </footer>
+
+    </section>
+
+  </main>
+
+  <div class="modal" id="leadModal">
+
+    <form class="modal-card" id="leadForm">
+
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">CADASTRO COMERCIAL</span>
+          <h2>Novo cliente</h2>
+        </div>
+
+        <button type="button" class="close-button" id="closeModal">×</button>
+      </div>
+
+      <label>
+        Nome do estabelecimento
+        <input name="company" required placeholder="Ex.: Hamburgueria Central">
+      </label>
+
+      <label>
+        Segmento
+        <select name="segment">
+          <option>Restaurante</option>
+          <option>Hamburgueria</option>
+          <option>Pet shop</option>
+          <option>Loja</option>
+          <option>Clínica</option>
+          <option>Outro</option>
+        </select>
+      </label>
+
+      <label>
+        WhatsApp comercial
+        <input name="phone" placeholder="(00) 00000-0000">
+      </label>
+
+      <label>
+        Nome do responsável
+        <input name="owner" placeholder="Nome, se conhecido">
+      </label>
+
+      <label>
+        Status
+        <select name="status">
+          <option>Novo</option>
+          <option>Contatado</option>
+          <option>Interessado</option>
+          <option>Negociando</option>
+          <option>Cliente</option>
+          <option>Sem interesse</option>
+        </select>
+      </label>
+
+      <label>
+        Observações
+        <textarea name="notes" placeholder="Informações sobre o estabelecimento..."></textarea>
+      </label>
+
+      <button class="primary-button full-button" type="submit">
+        Salvar cliente
+      </button>
+
+    </form>
+
+  </div>
+
+  <script src="./script.js"></script>
+
+</body>
+              </html>
+  
